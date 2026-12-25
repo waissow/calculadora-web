@@ -1,0 +1,153 @@
+/* Calculadora web — visual limpo, respiro, sem exagero.
+   Tema claro por padrão; o botão ◐ troca para escuro e lembra a escolha. */
+
+:root {
+  --fundo: #f4f5f7;
+  --cartao: #ffffff;
+  --texto: #17181c;
+  --suave: #6b6f7a;
+  --borda: #e4e6eb;
+  --tecla: #f0f1f4;
+  --tecla-hover: #e3e5ea;
+  --destaque: #6c4cf1;
+  --destaque-texto: #ffffff;
+  --sombra: 0 18px 45px rgba(23, 24, 28, 0.10);
+}
+
+body.escuro {
+  --fundo: #101116;
+  --cartao: #1a1b22;
+  --texto: #f2f3f5;
+  --suave: #9a9eaa;
+  --borda: #2a2b34;
+  --tecla: #23242e;
+  --tecla-hover: #2d2e3a;
+  --sombra: 0 18px 45px rgba(0, 0, 0, 0.45);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px 16px;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.app {
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
+  width: min(760px, 100%);
+}
+
+.calculadora,
+.historico {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 24px;
+  box-shadow: var(--sombra);
+  padding: 24px;
+}
+
+.calculadora { flex: 1 1 380px; }
+.historico { flex: 1 1 260px; display: flex; flex-direction: column; }
+
+.topo,
+.historico header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h1 { font-size: 20px; margin: 0; letter-spacing: -0.02em; }
+h2 { font-size: 16px; margin: 0; }
+
+#tema,
+#limpar-historico {
+  border: 0;
+  background: transparent;
+  color: var(--suave);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 10px;
+}
+#limpar-historico { font-size: 13px; }
+#tema:hover, #limpar-historico:hover { background: var(--tecla); color: var(--texto); }
+
+.visor {
+  text-align: right;
+  padding: 20px 6px 14px;
+  min-height: 104px;
+  overflow-wrap: anywhere;
+}
+.expressao { color: var(--suave); font-size: 16px; min-height: 22px; }
+.resultado {
+  font-size: clamp(38px, 9vw, 54px);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.resultado.erro { color: #d64545; font-size: 26px; }
+
+.teclas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.teclas button {
+  border: 0;
+  border-radius: 16px;
+  padding: 18px 0;
+  font-size: 20px;
+  font-weight: 550;
+  background: var(--tecla);
+  color: var(--texto);
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.05s ease;
+}
+.teclas button:hover { background: var(--tecla-hover); }
+.teclas button:active { transform: scale(0.97); }
+.teclas button:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+.teclas .operador { color: var(--destaque); font-weight: 700; }
+.teclas .funcao { color: var(--suave); }
+.teclas .igual { background: var(--destaque); color: var(--destaque-texto); font-weight: 700; }
+.teclas .igual:hover { filter: brightness(1.08); background: var(--destaque); }
+
+.dica { color: var(--suave); font-size: 13px; margin: 16px 2px 0; }
+
+#lista-historico {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  max-height: 420px;
+}
+#lista-historico li {
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--borda);
+  cursor: pointer;
+  text-align: right;
+}
+#lista-historico li:hover { background: var(--tecla); border-radius: 10px; }
+#lista-historico .conta { color: var(--suave); font-size: 14px; }
+#lista-historico .valor { font-size: 20px; font-weight: 600; }
+.vazio { color: var(--suave); font-size: 14px; margin-top: 14px; }
+
+footer { color: var(--suave); font-size: 13px; text-align: center; }
+footer a { color: inherit; }
+
+/* No celular o histórico desce pra baixo da calculadora. */
+@media (max-width: 640px) {
+  .app { flex-direction: column; }
+  #lista-historico { max-height: 220px; }
+}

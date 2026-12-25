@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora — Walysson Lima</title>
+  <meta name="description" content="Calculadora web em HTML, CSS e JavaScript puro: expressões, teclado, histórico e tema claro/escuro.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="calculadora" aria-label="Calculadora">
+      <header class="topo">
+        <h1>Calculadora</h1>
+        <button id="tema" type="button" aria-label="Alternar tema claro/escuro">◐</button>
+      </header>
+
+      <div class="visor" aria-live="polite">
+        <div id="expressao" class="expressao"></div>
+        <div id="resultado" class="resultado">0</div>
+      </div>
+
+      <div class="teclas">
+        <button data-acao="limpar" class="funcao">C</button>
+        <button data-acao="apagar" class="funcao" aria-label="Apagar último caractere">⌫</button>
+        <button data-inserir="%" class="funcao">%</button>
+        <button data-inserir="/" class="operador" aria-label="Dividir">÷</button>
+
+        <button data-inserir="7">7</button>
+        <button data-inserir="8">8</button>
+        <button data-inserir="9">9</button>
+        <button data-inserir="*" class="operador" aria-label="Multiplicar">×</button>
+
+        <button data-inserir="4">4</button>
+        <button data-inserir="5">5</button>
+        <button data-inserir="6">6</button>
+        <button data-inserir="-" class="operador" aria-label="Subtrair">−</button>
+
+        <button data-inserir="1">1</button>
+        <button data-inserir="2">2</button>
+        <button data-inserir="3">3</button>
+        <button data-inserir="+" class="operador" aria-label="Somar">+</button>
+
+        <button data-inserir="(" class="funcao">(</button>
+        <button data-inserir="0">0</button>
+        <button data-inserir="." aria-label="Ponto decimal">,</button>
+        <button data-acao="igual" class="igual" aria-label="Igual">=</button>
+      </div>
+
+      <p class="dica">Funciona com o teclado: números, + − * / % ( ), Enter e Backspace.</p>
+    </section>
+
+    <aside class="historico" aria-label="Histórico de contas">
+      <header>
+        <h2>Histórico</h2>
+        <button id="limpar-historico" type="button">limpar</button>
+      </header>
+      <ul id="lista-historico"></ul>
+      <p id="historico-vazio" class="vazio">Nenhuma conta ainda. Faz a primeira aí.</p>
+    </aside>
+  </main>
+
+  <footer>
+    Feito por <a href="https://github.com/waissow">Walysson Lima</a> · HTML, CSS e JavaScript puro, sem framework.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
